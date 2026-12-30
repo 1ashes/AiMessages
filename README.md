@@ -4,7 +4,7 @@ A free AI chat client styled after the iOS Messages app, laid out horizontally l
 
 ## Download (Windows 10 & 11, 64-bit)
 
-- **Installer:** `Messages AI Setup 1.0.0.exe` (NSIS, desktop + Start Menu shortcuts)
+- **Installer:** `Messages.AI.Setup.1.0.0.exe` (NSIS, desktop + Start Menu shortcuts)
 - **Portable:** `MessagesAI-Portable-1.0.0.exe` (no install required)
 
 See the download site in [`site/`](site/) (deployable to Vercel via [`vercel.json`](vercel.json)), or grab the binaries from **GitHub Releases**.
@@ -68,4 +68,4 @@ Settings also has optional BYO key fields for OpenAI, Anthropic, Google, Groq, D
 npm run dist:win
 git tag v1.0.0 && git push --tags
 ```
-Upload `release/Messages AI Setup 1.0.0.exe` and `release/MessagesAI-Portable-1.0.0.exe` as assets on the GitHub release for that tag. Update `site/site.js` (`version`) if the version changes, then push so Vercel redeploys the download links.
+Upload `release/Messages AI Setup 1.0.0.exe` (GitHub names it `Messages.AI.Setup.<version>.exe`) and `release/MessagesAI-Portable-1.0.0.exe` as assets on the GitHub release for that tag. Update `site/site.js` (`version`) if the version changes, then push so Vercel redeploys the download links.

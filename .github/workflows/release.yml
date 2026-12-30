@@ -25,8 +25,12 @@ jobs:
           echo "VERSION=$V" >> "$GITHUB_ENV"
           echo "TAG=v$V" >> "$GITHUB_ENV"
       - run: npm ci
-      - run: npm version "$VERSION" --no-git-tag-version
+      - name: Align package version
         shell: bash
+        run: |
+          if [ "$(node -p "require('./package.json').version")" != "$VERSION" ]; then
+            npm version "$VERSION" --no-git-tag-version
+          fi
       - run: npm run dist:win
       - name: Package assets
         shell: pwsh
@@ -41,4 +45,5 @@ jobs:
         run: |
           gh release view "$TAG" >/dev/null || gh release create "$TAG" --title "Messages AI $VERSION" --generate-notes
           gh release upload "$TAG" "release/Messages.AI.Setup.$VERSION.exe" "release/MessagesAI-Portable-$VERSION.zip" --clobber
+
 

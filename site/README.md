@@ -1,6 +1,6 @@
 # Download site
 
-Static download page for the Messages AI Windows app, deployed with Vercel.
+Static download page for the AiMessagesbyAshes Windows app, deployed with Vercel.
 
 ## Deploy with Vercel (Git integration)
 1. Push this repository to GitHub.

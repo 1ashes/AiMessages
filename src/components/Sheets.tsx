@@ -299,7 +299,7 @@ export function SettingsSheet({
           Clear All Conversations
         </button>
       </div>
-      <div className="group-footer">Messages AI · Works free out of the box · Optional BYO keys</div>
+      <div className="group-footer">AiMessagesbyAshes · Works free out of the box · Optional BYO keys</div>
     </Sheet>
   )
 }
@@ -527,7 +527,7 @@ export function BotInfoSheet({
           Delete Chatbot
         </button>
       </div>
-      <div className="group-footer">Created with Messages AI</div>
+      <div className="group-footer">Created with AiMessagesbyAshes</div>
     </Sheet>
   )
 }

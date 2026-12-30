@@ -1,23 +1,23 @@
-# Messages AI
+# AiMessagesbyAshes
 
 A free AI chat app for **Windows 10 & 11 (64-bit)** that looks and feels like the iOS Messages app, laid out horizontally with the conversation list on the left and the chat on the right. Each AI is its own "contact", so switching between ChatGPT, Claude, Gemini, Grok, and free models is as easy as tapping another conversation.
 
 ## Download
 
-👉 **[Download Messages AI](https://aimessagesbyashes.vercel.app/)** — Windows 10 & 11, 64-bit
+👉 **[Download AiMessagesbyAshes](https://aimessagesbyashes.vercel.app/)** — Windows 10 & 11, 64-bit
 
 Or download directly from **[GitHub Releases](https://github.com/1ashes/AiMessages/releases/latest)**:
 
 | File | What it is |
 | --- | --- |
-| `Messages.AI.Setup.1.0.0.exe` | Installer — adds desktop and Start Menu shortcuts |
-| `MessagesAI-Portable-1.0.0.zip` | Portable — unzip and run `Messages AI.exe`, nothing installed |
+| `AiMessagesbyAshes.Setup.1.0.0.exe` | Installer — adds desktop and Start Menu shortcuts |
+| `AiMessagesbyAshes-Portable-1.0.0.zip` | Portable — unzip and run `AiMessagesbyAshes.exe`, nothing installed |
 
 > Windows may show a SmartScreen warning because the app is unsigned. Choose **More info → Run anyway**.
 
 ## Get started
 
-1. **Install** with the setup `.exe`, or **unzip** the portable archive and double-click `Messages AI.exe`. No Node.js, terminal, or browser setup needed.
+1. **Install** with the setup `.exe`, or **unzip** the portable archive and double-click `AiMessagesbyAshes.exe`. No Node.js, terminal, or browser setup needed.
 2. **Pick a contact** on the left:
    - **Free Assistant** — works right away, no account or key.
    - **ChatGPT / Claude / Gemini / Grok** — tap **Sign in with Puter** (free Google/Microsoft/Apple sign-in, no developer API key or billing).

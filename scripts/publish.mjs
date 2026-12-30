@@ -88,11 +88,11 @@ try {
     headers: { ...ghHeaders, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       tag_name: `v${VERSION}`,
-      name: `Messages AI ${VERSION}`,
+      name: `AiMessagesbyAshes ${VERSION}`,
       body: [
         '## Windows 10 & 11 (64-bit)',
-        '- **Messages AI Setup 1.0.0.exe** — installer with desktop & Start Menu shortcuts',
-        '- **MessagesAI-Portable-1.0.0.zip** — portable app, extract and run `Messages AI.exe` (no install required)',
+        '- **AiMessagesbyAshes.Setup.1.0.0.exe** — installer with desktop & Start Menu shortcuts',
+        '- **AiMessagesbyAshes-Portable-1.0.0.zip** — portable app, extract and run `AiMessagesbyAshes.exe` (no install required)',
         '',
         '### What is new',
         '- Stable local origin + file-backed state persistence: chats, settings, and sign-in survive restarts',
@@ -116,8 +116,8 @@ try {
 
 // 5. Upload the two .exe assets (GitHub release assets are separate from git, so >100 MB is fine)
 const assets = [
-  path.join(root, 'release', 'Messages AI Setup 1.0.0.exe'),
-  path.join(root, 'release', 'MessagesAI-Portable-1.0.0.zip'),
+  path.join(root, 'release', 'AiMessagesbyAshes.Setup.1.0.0.exe'),
+  path.join(root, 'release', 'AiMessagesbyAshes-Portable-1.0.0.zip'),
 ]
 const keepNames = new Set(assets.map((f) => path.basename(f).replaceAll(' ', '.')))
 for (const stale of release.assets || []) {

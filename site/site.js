@@ -7,8 +7,8 @@ let version = config.version || '1.0.0'
 
 function applyVersion(v) {
   version = v
-  const installer = `${base}/latest/download/Messages.AI.Setup.${version}.exe`
-  const portable = `${base}/latest/download/MessagesAI-Portable-${version}.zip`
+  const installer = `${base}/latest/download/AiMessagesbyAshes.Setup.${version}.exe`
+  const portable = `${base}/latest/download/AiMessagesbyAshes-Portable-${version}.zip`
 
   for (const [id, url] of [
     ['download-installer', installer],

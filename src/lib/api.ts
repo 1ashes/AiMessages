@@ -215,7 +215,7 @@ export async function streamChat(
       'content-type': 'application/json',
       ...(apiKey && !provider.keyless ? { authorization: `Bearer ${apiKey}` } : {}),
       ...(bot.providerId === 'openrouter'
-        ? { 'HTTP-Referer': location.origin, 'X-Title': 'Messages AI' }
+        ? { 'HTTP-Referer': location.origin, 'X-Title': 'AiMessagesbyAshes' }
         : {}),
     },
     body: JSON.stringify({

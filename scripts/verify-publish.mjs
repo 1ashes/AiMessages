@@ -23,6 +23,7 @@ for (let i = 0; i < 10; i++) {
     }
     const siteHtml = t
     console.log('  portable label:', /\<strong\>(Portable[^\<]*)\<\/strong\>/.exec(siteHtml)?.[1])
+    console.log('  site brand:', siteHtml.includes('AiMessagesbyAshes'))
     process.exit(0)
   }
   await new Promise((r) => setTimeout(r, 1000))

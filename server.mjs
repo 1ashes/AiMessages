@@ -108,7 +108,7 @@ async function handleChat(req, res) {
         Authorization: `Bearer ${OPENROUTER_API_KEY}`,
         'Content-Type': 'application/json',
         'HTTP-Referer': 'http://localhost:5173',
-        'X-Title': 'Messages AI',
+        'X-Title': 'AiMessagesbyAshes',
       },
       body: JSON.stringify({ model, messages, stream }),
     })
@@ -218,7 +218,7 @@ export function createAppServer() {
 // Run directly (npm run server / npm start); when imported by Electron, the main process starts it.
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   createAppServer().listen(PORT, () => {
-    console.log(`Messages AI server listening on http://localhost:${PORT}`)
+    console.log(`AiMessagesbyAshes server listening on http://localhost:${PORT}`)
     console.log(`OpenRouter key ${OPENROUTER_API_KEY ? 'loaded from .env (server-side only)' : 'MISSING — set OPENROUTER_API_KEY in .env'}`)
   })
 }

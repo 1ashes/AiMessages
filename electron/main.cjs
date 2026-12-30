@@ -7,12 +7,11 @@ let mainWindow = null
 let appServer = null
 let appUrl = null
 
+// Keep the existing user data folder so chats/settings survive the app rename.
 // Packaged app uses "%APPDATA%\Messages AI" (see README for server.env).
 // Keep development runs separate so they don't share a single-instance lock or cache.
-app.setName('Messages AI')
-if (!app.isPackaged) {
-  app.setPath('userData', path.join(app.getPath('appData'), 'messages-ai-dev'))
-}
+app.setName('AiMessagesbyAshes')
+app.setPath('userData', path.join(app.getPath('appData'), app.isPackaged ? 'Messages AI' : 'messages-ai-dev'))
 
 if (!app.requestSingleInstanceLock()) {
   app.quit()

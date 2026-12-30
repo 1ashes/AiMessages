@@ -128,6 +128,7 @@ for (const stale of release.assets || []) {
     console.log('Removed stale asset:', stale.name)
   }
 }
+release.assets = []
 for (const file of assets) {
   const name = path.basename(file)
   const existing = release.assets?.find((a) => a.name === name)

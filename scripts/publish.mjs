@@ -128,10 +128,10 @@ for (const stale of release.assets || []) {
     console.log('Removed stale asset:', stale.name)
   }
 }
-release.assets = []
 for (const file of assets) {
-  const name = path.basename(file)
-  const existing = release.assets?.find((a) => a.name === name)
+  const name = path.basename(file).replaceAll(' ', '.')
+  const current = await api(`https://api.github.com/repos/${OWNER}/${REPO}/releases/${release.id}`, { headers: ghHeaders })
+  const existing = current.assets?.find((a) => a.name === name)
   if (existing) {
     await api(`https://api.github.com/repos/${OWNER}/${REPO}/releases/assets/${existing.id}`, {
       method: 'DELETE', headers: ghHeaders,

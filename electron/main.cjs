@@ -7,11 +7,23 @@ let mainWindow = null
 let appServer = null
 let appUrl = null
 
-// Keep the existing user data folder so chats/settings survive the app rename.
-// Packaged app uses "%APPDATA%\Messages AI" (see README for server.env).
+// Packaged app uses "%APPDATA%\AiMessagesbyAshes" (see README for server.env).
 // Keep development runs separate so they don't share a single-instance lock or cache.
 app.setName('AiMessagesbyAshes')
-app.setPath('userData', path.join(app.getPath('appData'), app.isPackaged ? 'Messages AI' : 'messages-ai-dev'))
+app.setPath('userData', path.join(app.getPath('appData'), app.isPackaged ? 'AiMessagesbyAshes' : 'aimessagesbyashes-dev'))
+
+// Carry over chats/settings from the pre-rename folder on first launch.
+try {
+  const oldDir = path.join(app.getPath('appData'), app.isPackaged ? 'Messages AI' : 'messages-ai-dev')
+  const newDir = app.getPath('userData')
+  if (oldDir !== newDir && !fs.existsSync(newDir) && fs.existsSync(oldDir)) {
+    fs.mkdirSync(newDir, { recursive: true })
+    for (const name of ['messages-store.json', 'server.env']) {
+      const from = path.join(oldDir, name)
+      if (fs.existsSync(from)) fs.copyFileSync(from, path.join(newDir, name))
+    }
+  }
+} catch {}
 
 if (!app.requestSingleInstanceLock()) {
   app.quit()

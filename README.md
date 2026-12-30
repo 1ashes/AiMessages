@@ -31,7 +31,7 @@ Your conversations, dark mode, sidebar width, and settings are saved on your PC 
 The app works without an OpenRouter key using Free Assistant and Puter. If you want to use your own key, create this file on your PC:
 
 ```
-%APPDATA%\Messages AI\server.env
+%APPDATA%\AiMessagesbyAshes\server.env
 ```
 
 ```

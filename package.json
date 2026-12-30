@@ -31,10 +31,7 @@
     ],
     "asar": true,
     "win": {
-      "target": [
-        { "target": "nsis", "arch": ["x64"] },
-        { "target": "portable", "arch": ["x64"] }
-      ],
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
       "icon": "build/icon.png"
     },
     "nsis": {
@@ -43,9 +40,6 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "artifactName": "${productName}.Setup.${version}.${ext}"
-    },
-    "portable": {
-      "artifactName": "AiMessagesbyAshes-Portable-${version}.${ext}"
     }
   },
   "dependencies": {

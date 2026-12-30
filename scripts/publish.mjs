@@ -74,7 +74,11 @@ const authRemote = `https://x-access-token:${GH}@github.com/${OWNER}/${REPO}.git
 try { run('git', ['remote', 'add', 'origin', `https://github.com/${OWNER}/${REPO}.git`]) } catch { /* exists */ }
 run('git', ['push', authRemote, 'main'])
 run('git', ['tag', '-f', `v${VERSION}`])
-run('git', ['push', authRemote, `v${VERSION}`])
+try {
+  run('git', ['push', authRemote, `v${VERSION}`])
+} catch {
+  // Keep the existing release tag if it is already published.
+}
 
 // 4. Create GitHub release
 let release

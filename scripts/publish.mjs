@@ -57,11 +57,6 @@ try {
     }),
   })
   console.log('Created repo:', repo.html_url)
-} catch (err) {
-  if (String(err.message).includes('422') && String(err.message).includes('already exists')) {
-    repo = await api(`https://api.github.com/repos/${OWNER}/${REPO}`, { headers: ghHeaders })
-    console.log('Repo already exists:', repo.html_url)
-  } else throw err
 }
 
 // 2. Fill download links with the real owner before pushing

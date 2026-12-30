@@ -31,7 +31,7 @@ jobs:
           if [ "$(node -p "require('./package.json').version")" != "$VERSION" ]; then
             npm version "$VERSION" --no-git-tag-version
           fi
-      - run: npm run dist:win
+      - run: npm run build && npx electron-builder --win --x64 --publish never
       - name: Package assets
         shell: pwsh
         run: |

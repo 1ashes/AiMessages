@@ -1,7 +1,7 @@
 // Keep download links pointed at the latest published GitHub release.
 // Set SITE_CONFIG.repo (owner/name) when deploying; default uses the current repo.
 const config = window.SITE_CONFIG || {}
-const repo = config.repo || '__GITHUB_OWNER__/AiMessages'
+const repo = config.repo || '1ashes/AiMessages'
 const base = `https://github.com/${repo}/releases`
 const version = config.version || '1.0.0'
 

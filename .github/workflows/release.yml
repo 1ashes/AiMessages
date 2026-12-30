@@ -1,0 +1,44 @@
+name: Release Windows app
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version, e.g. 1.0.1'
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - name: Resolve version
+        shell: bash
+        run: |
+          V="${{ inputs.version || github.ref_name }}"
+          V="${V#v}"
+          echo "VERSION=$V" >> "$GITHUB_ENV"
+          echo "TAG=v$V" >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: npm version "$VERSION" --no-git-tag-version
+        shell: bash
+      - run: npm run dist:win
+      - name: Package assets
+        shell: pwsh
+        run: |
+          Move-Item -Force "release\Messages AI Setup $env:VERSION.exe" "release\Messages.AI.Setup.$env:VERSION.exe"
+          Compress-Archive -Path "release\win-unpacked\*" -DestinationPath "release\MessagesAI-Portable-$env:VERSION.zip" -CompressionLevel Optimal -Force
+          node scripts/fix-zip.mjs "release\MessagesAI-Portable-$env:VERSION.zip"
+      - name: Publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$TAG" >/dev/null || gh release create "$TAG" --title "Messages AI $VERSION" --generate-notes
+          gh release upload "$TAG" "release/Messages.AI.Setup.$VERSION.exe" "release/MessagesAI-Portable-$VERSION.zip" --clobber
+

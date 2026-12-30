@@ -59,3 +59,12 @@ npm run dev      # terminal 2 — frontend (port 5173)
 `npm run electron` runs the desktop app directly from source; `npm run build` builds the app.
 
 The window fills your screen — no phone bezel, fake status bar, Dynamic Island, or home indicator. Narrow windows collapse to one pane with a Back button.
+
+## Releasing a new version
+
+Pushing to `main` automatically updates the download site. To publish new Windows installers:
+
+1. Bump `version` in `package.json` and commit to `main`.
+2. Tag and push the tag: `git tag v1.0.1 && git push origin v1.0.1`
+
+GitHub Actions builds the Windows x64 installer and portable `.zip` and uploads both to the matching GitHub Release.

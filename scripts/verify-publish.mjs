@@ -7,7 +7,7 @@ const rel = await (await fetch('https://api.github.com/repos/1ashes/AiMessages/r
 console.log('RELEASE', rel.tag_name, rel.html_url)
 for (const a of rel.assets) console.log('  ASSET', a.name, a.size, a.browser_download_url)
 
-const site = 'https://aimessages-download.vercel.app/'
+const site = 'https://aimessagesbyashes.vercel.app/'
 for (let i = 0; i < 10; i++) {
   const r = await fetch(site)
   const t = await r.text()

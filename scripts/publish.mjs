@@ -154,17 +154,19 @@ const deployment = siteFiles.slice(0, 3).map((f) => ({
   data: fs.readFileSync(path.join(root, 'site', f)).toString('base64'),
   encoding: 'base64',
 }))
-const vercelRes = await api('https://api.vercel.com/v13/deployments', {
-  method: 'POST',
-  headers: { Authorization: `Bearer ${VC}`, 'Content-Type': 'application/json' },
-  body: JSON.stringify({
-    name: 'aimessages-download',
-    files: deployment,
-    projectSettings: { framework: null },
-    target: 'production',
-  }),
-})
-console.log('Vercel deployment:', vercelRes.url, 'state:', vercelRes.readyState)
+for (const project of ['aimessagesbyashes', 'aimessages-download']) {
+  const vercelRes = await api('https://api.vercel.com/v13/deployments', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${VC}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: project,
+      files: deployment,
+      projectSettings: { framework: null },
+      target: 'production',
+    }),
+  })
+  console.log('Vercel deployment:', project, vercelRes.url, 'state:', vercelRes.readyState)
+}
 console.log('REPO_URL=' + repo.html_url)
 console.log('RELEASE_URL=' + release.html_url)
-console.log('SITE_URL=https://' + vercelRes.url)
+console.log('SITE_URL=https://aimessagesbyashes.vercel.app/')

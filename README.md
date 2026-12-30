@@ -2,20 +2,23 @@
 
 A free AI chat client styled after the iOS Messages app, laid out horizontally like Telegram Desktop. Each AI is a separate "contact"/conversation, so switching chatbots feels like switching conversations in Messages.
 
-## Windows 10 (64-bit) app
+## Download (Windows 10, 64-bit)
 
-Build a standalone Windows app (no Node.js, no terminal, no browser required):
+- **Installer:** `Messages AI Setup 1.0.0.exe` (NSIS, desktop + Start Menu shortcuts)
+- **Portable:** `MessagesAI-Portable-1.0.0.exe` (no install required)
+
+See the download site in [`site/`](site/) (deployable to Vercel via [`vercel.json`](vercel.json)), or grab the binaries from **GitHub Releases**.
+
+Build them yourself:
 
 ```bash
 npm install
 npm run dist:win
 ```
 
-Outputs in `release/`:
-- **Messages AI Setup 1.0.0 x64.exe** — NSIS installer (desktop + Start Menu shortcuts)
-- **MessagesAI-Portable-1.0.0.exe** — portable single-file app, no install needed
+Outputs in `release/`. The Electron app starts its own local loopback backend (`127.0.0.1:38187`, with ephemeral fallback) that holds the OpenRouter key and serves the built UI. Double-click the app and chat normally — no Node.js, terminal, or browser needed.
 
-The Electron app starts its own local loopback backend (`127.0.0.1`, random port) that holds the OpenRouter key and serves the built UI. Double-click the app and chat normally.
+Your conversations, dark mode, sidebar width, settings, and sign-in state are saved on your PC and restored when you reopen the app.
 
 To change the OpenRouter key later without rebuilding, create or edit:
 ```
@@ -58,3 +61,11 @@ Default OpenRouter contacts use free models (`openrouter/free`, `~recursive/flin
 - **Free Assistant** via Free.ai — works immediately with no sign-in or key.
 
 Settings also has optional BYO key fields for OpenAI, Anthropic, Google, Groq, DeepSeek, and custom OpenAI-compatible endpoints, plus dark mode, search, and JSON export/import.
+
+## Releasing
+
+```bash
+npm run dist:win
+git tag v1.0.0 && git push --tags
+```
+Upload `release/Messages AI Setup 1.0.0.exe` and `release/MessagesAI-Portable-1.0.0.exe` as assets on the GitHub release for that tag. Update `site/site.js` (`version`) if the version changes, then push so Vercel redeploys the download links.

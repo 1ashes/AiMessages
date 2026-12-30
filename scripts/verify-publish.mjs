@@ -16,10 +16,13 @@ for (let i = 0; i < 10; i++) {
     console.log('  Windows 10 & 11:', t.includes('Windows 10 &amp; 11'))
     const js = await (await fetch(site + 'site.js')).text()
     console.log('  site.js installer:', /const installer = (.*)/.exec(js)?.[1])
+    console.log('  site.js portable:', /const portable = (.*)/.exec(js)?.[1])
     for (const asset of rel.assets) {
       const dl = await fetch(`https://github.com/1ashes/AiMessages/releases/latest/download/${encodeURIComponent(asset.name)}`, { method: 'HEAD', redirect: 'follow' })
       console.log('  DOWNLOAD', asset.name, dl.status, dl.headers.get('content-length'))
     }
+    const siteHtml = t
+    console.log('  portable label:', /\<strong\>(Portable[^\<]*)\<\/strong\>/.exec(siteHtml)?.[1])
     process.exit(0)
   }
   await new Promise((r) => setTimeout(r, 1000))

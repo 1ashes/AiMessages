@@ -2,7 +2,7 @@
 
 A free AI chat client styled after the iOS Messages app, laid out horizontally like Telegram Desktop. Each AI is a separate "contact"/conversation, so switching chatbots feels like switching conversations in Messages.
 
-## Download (Windows 10, 64-bit)
+## Download (Windows 10 & 11, 64-bit)
 
 - **Installer:** `Messages AI Setup 1.0.0.exe` (NSIS, desktop + Start Menu shortcuts)
 - **Portable:** `MessagesAI-Portable-1.0.0.exe` (no install required)

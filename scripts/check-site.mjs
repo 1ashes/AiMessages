@@ -1,0 +1,10 @@
+const u = 'https://aimessages-download.vercel.app/'
+const r = await fetch(u)
+const t = await r.text()
+console.log('INDEX', r.status, 'title:', /<title>(.*?)<\/title>/.exec(t)?.[1])
+console.log('owner placeholder left:', t.includes('__GITHUB_OWNER__'))
+console.log('repo links:', [...new Set([...t.matchAll(/https:\/\/github\.com\/[^"'\s<]+/g)].map((m) => m[0]))].slice(0, 6))
+const js = await (await fetch(u + 'site.js')).text()
+console.log('site.js owner:', /const repo = (.*)/.exec(js)?.[1])
+const css = await fetch(u + 'styles.css')
+console.log('css:', css.status, css.headers.get('content-type'))

@@ -88,7 +88,7 @@ try {
       body: [
         '## Windows 10 & 11 (64-bit)',
         '- **Messages AI Setup 1.0.0.exe** — installer with desktop & Start Menu shortcuts',
-        '- **MessagesAI-Portable-1.0.0.exe** — portable app, no install required',
+        '- **MessagesAI-Portable-1.0.0.zip** — portable app, extract and run `Messages AI.exe` (no install required)',
         '',
         '### What is new',
         '- Stable local origin + file-backed state persistence: chats, settings, and sign-in survive restarts',
@@ -113,8 +113,17 @@ try {
 // 5. Upload the two .exe assets (GitHub release assets are separate from git, so >100 MB is fine)
 const assets = [
   path.join(root, 'release', 'Messages AI Setup 1.0.0.exe'),
-  path.join(root, 'release', 'MessagesAI-Portable-1.0.0.exe'),
+  path.join(root, 'release', 'MessagesAI-Portable-1.0.0.zip'),
 ]
+const keepNames = new Set(assets.map((f) => path.basename(f).replaceAll(' ', '.')))
+for (const stale of release.assets || []) {
+  if (!keepNames.has(stale.name)) {
+    await api(`https://api.github.com/repos/${OWNER}/${REPO}/releases/assets/${stale.id}`, {
+      method: 'DELETE', headers: ghHeaders,
+    })
+    console.log('Removed stale asset:', stale.name)
+  }
+}
 for (const file of assets) {
   const name = path.basename(file)
   const existing = release.assets?.find((a) => a.name === name)

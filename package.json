@@ -27,7 +27,6 @@
     ],
     "extraResources": [
       { "from": "server.mjs", "to": "backend/server.mjs" },
-      { "from": ".env", "to": "backend/.env" },
       { "from": "dist", "to": "backend/dist" }
     ],
     "asar": true,

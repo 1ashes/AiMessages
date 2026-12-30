@@ -6,7 +6,7 @@ const base = `https://github.com/${repo}/releases`
 const version = config.version || '1.0.0'
 
 const installer = `${base}/latest/download/Messages.AI.Setup.${version}.exe`
-const portable = `${base}/latest/download/MessagesAI-Portable-${version}.exe`
+const portable = `${base}/latest/download/MessagesAI-Portable-${version}.zip`
 
 for (const [id, url] of [
   ['download-installer', installer],
